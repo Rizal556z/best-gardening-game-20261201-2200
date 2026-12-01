@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpetal Acres — a gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-mark">✿</span> SUNPETAL ACRES</div>
+    <div class="stat" id="stat-day">Day <b id="day-num">1</b> / 14 · <span id="season-name">Springtide</span></div>
+    <div class="stat">☀ <span id="weather-now">Sunny</span></div>
+    <div class="stat">🪙 <b id="coins">40</b> coins</div>
+    <div class="stat" id="water-stat">💧 Rain barrel <b id="water">16</b>/16</div>
+    <div class="stat">★ Festival: <b id="festival-label">Day 10 · Moonmelon</b></div>
+    <button id="mute-btn" title="Mute (M)">♪ On</button>
+    <button id="end-day-btn" title="End the day (Space)">End Day ⏾</button>
+  </header>
+
+  <div id="calendar" aria-label="Season calendar"></div>
+
+  <div id="midrow">
+    <aside id="tools-panel">
+      <h2>Tools</h2>
+      <div id="tool-list"></div>
+      <h2>Seed Shop</h2>
+      <p class="hint">Pick a seed, then click a bed. Buy more with coins.</p>
+      <div id="seed-shop"></div>
+      <h2>Compost</h2>
+      <p class="hint">Compost feeds the soil: crops on fed soil grow twice as fast for a day and wilted plants recover.</p>
+      <button id="compost-btn">Spread compost · 2🪙</button>
+    </aside>
+
+    <main id="garden-wrap">
+      <canvas id="garden" width="720" height="600"></canvas>
+      <div id="toast"></div>
+      <div id="title-screen">
+        <div id="title-card">
+          <div id="title-flower">✿</div>
+          <h1>Sunpetal Acres</h1>
+          <p class="tagline">A fourteen-day gardening season. Plant, water, harvest — and mind the festival.</p>
+          <ul id="howto">
+            <li><b>1–6</b> pick a seed · <b>Q</b> hand · <b>W</b> watering can · <b>E</b> harvest basket · <b>C</b> compost</li>
+            <li>Click a bed to plant, water or harvest. Crops only grow on watered soil.</li>
+            <li>Rain fills your barrel and waters every bed. Dry beds wilt after two days.</li>
+            <li><b>Moonmelons sell double on Festival Day 10</b> — but they take six days to grow. Plant early or miss it.</li>
+            <li>Press <b>Space</b> to end the day. The season ends after Day 14.</li>
+          </ul>
+          <button id="start-btn">Start gardening</button>
+        </div>
+      </div>
+      <div id="night-veil" class="hidden"><div id="night-text">Night falls…</div></div>
+      <div id="summary-screen" class="hidden">
+        <div id="summary-card">
+          <div id="summary-flower">✿</div>
+          <h1>Season Complete!</h1>
+          <p id="summary-line">Springtide has ended.</p>
+          <div id="summary-stats"></div>
+          <p id="summary-grade"></p>
+          <button id="again-btn">Play again</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="stock-panel">
+      <h2>Seed Inventory</h2>
+      <div id="seed-inventory"></div>
+      <h2>Harvest Basket</h2>
+      <div id="harvest-inventory"></div>
+      <button id="sell-btn">Sell harvest at market</button>
+      <p id="sell-hint" class="hint"></p>
+      <h2>Season Notes</h2>
+      <ul id="notes">
+        <li>🌧 Rain days water every bed and refill the barrel.</li>
+        <li>🌱 Fed soil (compost) grows crops twice as fast.</li>
+        <li>🎪 Festival Day 10: Moonmelons sell for double.</li>
+        <li>❄ Frost ends the season after Day 14 — unripe crops are lost.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status-text">Welcome to Sunpetal Acres. Pick a tool and click a garden bed.</span>
+    <span id="plot-info"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
